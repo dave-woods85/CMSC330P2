@@ -3,4 +3,5 @@ project(CMSC330P2)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(CMSC330P2 project2.cpp operand.cpp parse.cpp subexpression.cpp symboltable.cpp variable.cpp)
+add_executable(CMSC330P2 project2.cpp operand.cpp parse.cpp subexpression.cpp symboltable.cpp variable.cpp
+        multiply.h)
