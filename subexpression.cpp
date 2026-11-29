@@ -1,9 +1,9 @@
 /*
 David Woods
 CMSC 330
-Project1
+Project2
 Prof Suciu
-5 Nov 2026
+26 Nov 2026
 
 This file contains the body of the functions contained in The SubExpression class, which includes
 the constructor that initializes the left and right subexpressions and the static function parse
@@ -20,6 +20,13 @@ using namespace std;
 #include "plus.h"
 #include "minus.h"
 #include "multiply.h"
+#include "divide.h"
+#include "modulo.h"
+#include "power.h"
+#include "minimum.h"
+#include "maximum.h"
+#include "average.h"
+#include "negate.h"
 
 SubExpression::SubExpression(Expression* left, Expression* right) {
     this->left = left;
