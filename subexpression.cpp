@@ -36,6 +36,11 @@ SubExpression::SubExpression(Expression* left, Expression* right) {
 Expression* SubExpression::parse(stringstream& in) {
     Expression* left;
     Expression* right;
+    // Add the additional expression types
+    Expression* exp1;
+    Expression* exp2;
+    Expression* exp3;
+    Expression* condition;
     char operation, paren;
     
     left = Operand::parse(in);

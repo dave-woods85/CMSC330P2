@@ -55,7 +55,7 @@ int main() {
 		}
 	}
 	// replaces system("pause");
-	std::cin.get();
+	// std::cin.get();
 	return 0;
 }
 
