@@ -1,11 +1,14 @@
-// CMSC 330 Advanced Programming Languages
-// Project 2 Skeleton
-// UMGC CITE
-// Spring 2023
+/*
+David Woods
+CMSC 330
+Project2
+Prof Suciu
+26 Nov 2026
 
-// This file contains the main function for the project 2 skeleton. It reads an input file named input.txt
-// that contains one statement that includes an expression following by a sequence of variable assignments.
-// It parses each statement and then evaluates it.
+This file contains the main function for the project 2 skeleton. It reads an input file named input.txt
+that contains one statement that includes an expression following by a sequence of variable assignments.
+It parses each statement and then evaluates it.
+*/
 
 #include <iostream>
 #include <fstream>
@@ -32,7 +35,7 @@ int main() {
 	fin = ifstream("input.txt");
 	if (!(fin.is_open())) {
 		cout << "File did not open" << endl;
-		// replaces system("pause");
+		// replaces system("pause"); because MacOS
 		std::cin.get();
 		return 1;
 	}
@@ -54,7 +57,7 @@ int main() {
 			cout << message << endl;
 		}
 	}
-	// replaces system("pause");
+	// replaces system("pause"); because MacOS
 	// std::cin.get();
 	return 0;
 }
@@ -62,7 +65,8 @@ int main() {
 void parseAssignments(stringstream& in) {
 	char assignop, delimiter;
     string variable;
-    int value;
+	// Change value type to accept floats
+    double value;
     do {
         variable = parseName(in);
         in >> ws >> assignop >> value >> delimiter;

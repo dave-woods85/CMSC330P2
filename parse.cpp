@@ -1,11 +1,15 @@
-// CMSC 330 Advanced Programming Languages
-// Project 2 Skeleton
-// UMGC CITE
-// Spring 2023
+/*
+David Woods
+CMSC 330
+Project2
+Prof Suciu
+26 Nov 2026
 
-// This file contains the body of the function parseName. That function consumes all alphanumeric 
-// characters until the next whitespace and returns the name that those characters form.
+This file contains the body of the function parseName. That function consumes all alphanumeric
+characters, and underscores until the next whitespace and returns the name that those characters form.
+*/
 
+#include <iostream>
 #include <cctype>
 #include <sstream>
 #include <string>
@@ -18,7 +22,14 @@ string parseName(stringstream& in) {
     string name = "";
 
     in >> ws;
-    while (isalnum(in.peek())) {
+    // Check for invalid variable name starting with underscore
+    if (in.peek() == '_') {
+        std::cout << "Variable names cannot start with an underscore";
+        exit(1);
+    }
+
+    // Added additional condition to check for underscore in variable name
+    while (isalnum(in.peek()) || in.peek() == '_') {
         in >> alnum;
         name += alnum;
     }
