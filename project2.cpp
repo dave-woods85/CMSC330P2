@@ -52,13 +52,13 @@ int main() {
 			parseAssignments(in);
 			double result = expression->evaluate();
 			cout << "Value = " << result << endl;
+			// Clears the symbol table at the end of the current line
+			symbolTable.clear();
 		}
 		catch (string message) {
 			cout << message << endl;
 		}
 	}
-	// replaces system("pause"); because MacOS
-	// std::cin.get();
 	return 0;
 }
 
