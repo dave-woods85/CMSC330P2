@@ -7,7 +7,7 @@ Prof Suciu
 
 This file contains the body of the functions contained in The SubExpression class, which includes
 the constructor that initializes the left and right subexpressions and the static function parse
-parses the subexpression. Operators included: +, -, *, /, %, ^, <, >, &, ~.
+parses the subexpression. Operators included: +, -, *, /, %, ^, <, >, &, ~, ?, #.
 */
 
 #include <iostream>
