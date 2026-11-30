@@ -15,6 +15,8 @@ It parses each statement and then evaluates it.
 #include <sstream>
 #include <string>
 #include <vector>
+
+#include "VariableException.h"
 using namespace std;
 
 #include "expression.h"
@@ -69,7 +71,17 @@ void parseAssignments(stringstream& in) {
     double value;
     do {
         variable = parseName(in);
-        in >> ws >> assignop >> value >> delimiter;
+    	// try-catch block for unassigned operator on the right
+    	try {
+    		in >> ws >> assignop >> value >> delimiter;
+    		if (assignop != '=') {
+    			throw VariableException("Unassigned variable.");
+    		}
+    	}
+    	catch (const VariableException& e) {
+
+    		cerr << "VariableException: " << e.what() << endl;
+    	}
         symbolTable.insert(variable, value);
     }
     while (delimiter == ',');

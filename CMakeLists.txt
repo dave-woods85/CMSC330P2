@@ -13,4 +13,6 @@ add_executable(CMSC330P2 project2.cpp operand.cpp parse.cpp subexpression.cpp sy
         average.h
         negate.h
         ternary.h
-        quaternary.h)
+        quaternary.h
+        VariableException.h
+        VariableException.cpp)

@@ -11,25 +11,46 @@ that value of the supplied variable symbol name. The clear function will clear t
 
 */
 
+#include <iostream>
 #include <string>
 #include <vector>
+
+#include "VariableException.h"
 using namespace std;
 
 #include "symboltable.h"
 
 void SymbolTable::insert(string variable, double value) {
+    // Exception handling for duplicate variables
+    try {
+        // search the table for the variable
+        for (int i = 0; i < elements.size(); i++)
+            if (elements[i].variable == variable)
+                throw VariableException("Variable already exists.");
+    }
+    catch (const VariableException& e) {
+        cerr << "VariableException: " << e.what() << endl;
+    }
     const Symbol& symbol = Symbol(variable, value);
     elements.push_back(symbol);
 }
 
 double SymbolTable::lookUp(string variable) const {
-    for (int i = 0; i < elements.size(); i++)
-        if (elements[i].variable == variable)
-             return elements[i].value;
+    // Exception handling for unassigned variable on the left
+    try {
+        for (int i = 0; i < elements.size(); i++)
+            if (elements[i].variable == variable)
+                return elements[i].value;
+        throw VariableException("Unassigned variable.");
+    }
+    catch (const VariableException& e) {
+        cerr << "VariableException: " << e.what() << endl;
+    }
     return -1;
 }
 // Added a function to clear the table
 void SymbolTable::clear() {
     elements.clear();
 }
+
 
