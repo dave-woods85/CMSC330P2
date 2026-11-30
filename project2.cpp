@@ -38,7 +38,7 @@ int main() {
 	if (!(fin.is_open())) {
 		cout << "File did not open" << endl;
 		// replaces system("pause"); because MacOS
-		std::cin.get();
+		// std::cin.get();
 		return 1;
 	}
 	while (true) {
@@ -47,7 +47,7 @@ int main() {
 			break;
 		stringstream in(line, ios_base::in); 
 		in >> paren;
-		cout << line << " ";
+		// cout << line << " ";
 		try {
 			expression = SubExpression::parse(in);
 			in >> comma;
