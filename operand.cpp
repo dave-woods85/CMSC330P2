@@ -22,7 +22,6 @@ using namespace std;
 #include "literal.h"
 #include "parse.h"
 
-//TODO: Add parsing for additional operators
 
 Expression* Operand::parse(stringstream& in) {
     char paren;

@@ -11,18 +11,17 @@
 class SubExpression: public Expression {
 public:
     // Subexpression constructor for the unary operator
-    SubExpression(Expression* exp1);
-    // Subexpression constructor for the ternary operator
-    SubExpression(Expression* condition, Expression* exp1, Expression* exp2);
-    //Subexpression constructor for the quaternary operator
-    SubExpression(Expression* condition, Expression* exp1, Expression* exp2, Expression* exp3);
+    SubExpression(Expression* left);
     SubExpression(Expression* left, Expression* right);
+    // Subexpression constructor for the ternary operator
+    SubExpression(Expression* left, Expression* right, Expression* right2);
+    // Subexpression constructor for the quaternary operator
+    SubExpression(Expression* left, Expression* right, Expression* right2, Expression* right3);
+
     static Expression* parse(stringstream& in);
 protected: 
     Expression* left;
     Expression* right;
-    Expression* condition;
-    Expression* exp1;
-    Expression* exp2;
-    Expression* exp3;
+    Expression* right2;
+    Expression* right3;
 };    

@@ -11,4 +11,6 @@ add_executable(CMSC330P2 project2.cpp operand.cpp parse.cpp subexpression.cpp sy
         minimum.h
         maximum.h
         average.h
-        negate.h)
+        negate.h
+        ternary.h
+        quaternary.h)

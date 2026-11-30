@@ -27,25 +27,54 @@ using namespace std;
 #include "maximum.h"
 #include "average.h"
 #include "negate.h"
+#include "ternary.h"
+#include "quaternary.h"
 
+// TODO: Figure out how to clear variable values after they are used
+// New constructor for unary
+SubExpression::SubExpression(Expression* left) {
+    this->left = left;
+}
+
+//Shared constructor for binary with new operators
 SubExpression::SubExpression(Expression* left, Expression* right) {
     this->left = left;
     this->right = right;
+}
+
+// New constructor for ternary
+SubExpression::SubExpression(Expression* left, Expression* right, Expression* right2) {
+    this->left = left;
+    this->right = right;
+    this->right2 = right2;
+}
+
+// New constructor for quaternary
+SubExpression::SubExpression(Expression* left, Expression* right, Expression* right2, Expression* right3) {
+    this->left = left;
+    this->right = right;
+    this->right2 = right2;
+    this->right3 = right3;
 }
 
 Expression* SubExpression::parse(stringstream& in) {
     Expression* left;
     Expression* right;
     // Add the additional expression types
-    Expression* exp1;
-    Expression* exp2;
-    Expression* exp3;
-    Expression* condition;
+    Expression* right2;
+    Expression* right3;
     char operation, paren;
     
     left = Operand::parse(in);
     in >> operation;
     right = Operand::parse(in);
+    if (operation == '?') {
+        right2 = Operand::parse(in);
+    }
+    if (operation == '#') {
+        right2 = Operand::parse(in);
+        right3 = Operand::parse(in);
+    }
     in >> paren;
     switch (operation) {
         case '+':
@@ -68,7 +97,11 @@ Expression* SubExpression::parse(stringstream& in) {
         case '&':
             return new Average(left, right);
         case '~':
-            return new Negate(left, right);
+            return new Negate(left);
+        case '?':
+            return new Ternary(left, right, right2);
+        case '#':
+            return new Quaternary(left, right, right2, right3);
 
     }
     return 0;
